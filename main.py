@@ -1,10 +1,10 @@
 import sys
 from generate import make_sentence
-start = input('请输入文字（两个字）').strip()
-if len(start) != 2:
-    print("请输入刚好两个字！")
+start = input('请输入一个词').strip()
+if start == '':
+    print('请输入内容！')
     sys.exit()
-num = input('请输入字数').strip()
+num = input('请输入词数').strip()
 if num == '':
     numm = 20
 elif not num.isdigit():
@@ -14,6 +14,6 @@ else:
     numm = int(num)    
 sentence = make_sentence(start,numm)
 if sentence  is None:
-    print('这个字没有下文')
+    print('这个词没有下文')
 else:
     print(sentence)
